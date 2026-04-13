@@ -1,0 +1,7 @@
+#Instanciar dados (proximo passo) adicionar dados reais com o molde da classe
+cliente1 = Cliente("Ster", 487584, "Salario", 134, 0, 0)
+
+cliente2 = Cliente("Juju", 849302, "Corrente", 8890, 0, 0)
+
+#Mostrar dados do class
+print(cliente1)
