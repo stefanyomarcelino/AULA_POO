@@ -1,8 +1,8 @@
 #Orientação Objeto inicio
 class Cliente: 
-    def __init__(self, nome_cliente, cpf, tipo_conta, numero_conta, agencia, extrato_bancario):
+    def __init__(self, nome_bancario, cpf, tipo_conta, numero_conta = 0, agencia = 400, extrato_bancario =0 ):
         #atributos da classe 
-        self.nome_cliente = nome_cliente
+        self.nome_bancario = nome_bancario
         self.cpf = cpf
         self.tipo_conta = tipo_conta
         self.numero_conta = numero_conta
@@ -14,12 +14,11 @@ class Cliente:
           
           
           #traduz para uma string (ai dá para mostrar ao usuario)
-        def __str__(self):
-            return f"Nome: {self.nome_cliente} | CPF: {self.cpf} | tipo_conta:  {self.tipo_conta} | numero_conta:  {self.numero_conta} | agencia: {self.agencia} | extrato_bancario {self.extrato_bancario}"
+    def __str__(self):
+      return f"Nome: {self.nome_bancario} | CPF: {self.cpf} | tipo_conta:  {self.tipo_conta} | numero_conta:  {self.numero_conta} | agencia: {self.agencia} | extrato_bancario {self.extrato_bancario}"
           
-          
-          
-   
-          
-          
-          
+          # metodo
+    def dicionario_cliente(self):
+      return {chave: [valor] for chave, valor in self.__dict__.items()}
+        
+        

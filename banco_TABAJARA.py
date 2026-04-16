@@ -3,6 +3,7 @@
 from Cliente import Cliente
 import pandas as pd
 from criar_conta import criar_conta
+from adicionar_conta import adicionar_conta
 import os
 #   arquivo.py      nome da nossa classe
 
@@ -46,27 +47,46 @@ if dados_bancarios == 1:  #Solicitar dados do usuario
     print()#separar linha 
     
     print(" Digite os seus dados bancarios")
- 
+
     nome_bancario = str(input("Nome: "))
     cpf = float(input("CPF:"))
     tipo_conta = (input("CONTA (Corrente, Salario, Poupança):"))
     
+    
+    df = pd.DataFrame()
+    
+    
     if os.path.exists(caminho_excel): #true
-        print("Caminho arquivo existe :>")
-        df = pd.read_excel(aminho_excel)
+        print("Caminho arquivo ja existe :>")
+        df = pd.read_excel(caminho_excel)
+
+
+        adicionar = adicionar_conta(nome_bancario, cpf, tipo_conta)
+        # chamando a funcao que esta dentro da classe Adicionar_conta
+        novo_dado = adicionar.adicionar(df)
+        
         
     else: 
         print("Arquivo não existe :<") #false
         
-        df = pd.DataFrame()
+    
         
         #instancio para manipular os dados a dicionados pelo cliente
         conta = criar_conta(nome_bancario, cpf, tipo_conta)
         
         #identifico o caminho do excel e chamo a função salvar_excel
-        novo_dados = conta.salvar_excel(caminho_excel)
+        novo_dado = conta.salvar_excel(caminho_excel)
+
+
+    #ensirir nova linha no excel com dados digitados
+    df = pd.concat([df, novo_dado], ignore_index=True)
         
     df.to_excel(caminho_excel, index=False)
-   
-   
-     
+    
+    print(novo_dado)
+
+
+elif dados_bancarios == 2:
+    print("Opção 2 SELECIONADA")  
+
+

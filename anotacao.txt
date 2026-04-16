@@ -5,3 +5,15 @@ cliente2 = Cliente("Juju", 849302, "Corrente", 8890, 0, 0)
 
 #Mostrar dados do class
 print(cliente1)
+
+
+
+ETIQUETAS -- nome = 0000 
+cpf = 0000
+extratp = 0000 
+   sao considerados etiquetas pq elas ja estão "tabuladas"
+
+   dicionario =  ele puxa para manipular as etiquetas com esse codigo 
+        return {chave: [valor] for chave, valor in self._dict_.items()}
+
+para pegar os valores(etiquetas) e guardar dentro da chave (def)
