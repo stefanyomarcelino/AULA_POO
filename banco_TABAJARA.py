@@ -4,6 +4,7 @@ from Cliente import Cliente
 import pandas as pd
 from criar_conta import criar_conta
 from adicionar_conta import adicionar_conta
+from acessar_conta import Acessar_conta
 import os
 #   arquivo.py      nome da nossa classe
 
@@ -38,6 +39,8 @@ print("3 - Saque, Deposito, saldo")
 
 dados_bancarios = int(input("Digite um numero  (1 / 2 / 3):"))
 
+
+
 if dados_bancarios == 1:  #Solicitar dados do usuario
     
     print()#separar linha 
@@ -49,7 +52,7 @@ if dados_bancarios == 1:  #Solicitar dados do usuario
     print(" Digite os seus dados bancarios")
 
     nome_bancario = str(input("Nome: "))
-    cpf = float(input("CPF:"))
+    cpf = str(input("CPF:"))
     tipo_conta = (input("CONTA (Corrente, Salario, Poupança):"))
     
     
@@ -88,5 +91,26 @@ if dados_bancarios == 1:  #Solicitar dados do usuario
 
 elif dados_bancarios == 2:
     print("Opção 2 SELECIONADA")  
-
-
+    #validar se o CPF informado e o numero conta
+    
+    cpf = str(input("CPF: "))
+    numero_conta = int(input("Digite seu numero conta: "))
+    
+    acesso = Acessar_conta(cpf, numero_conta)
+    resultado = acesso.validar_banco(caminho_excel)
+    
+    if resultado == True:
+        print("--------------------")
+        print("Escolha as opções")
+        print("1 - saque")
+        print("2 - deposito")
+        print("3 - saldo")
+        print("--------------------")
+    
+    #crie uma classe para saque com suas regras e validações
+    #crie uma classe para deposito com suas regras e validações
+    #crie uma classe para saldo com suas regras e validações
+    
+    
+    
+    
